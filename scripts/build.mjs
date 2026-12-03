@@ -104,43 +104,6 @@ function page(content, { mode }) {
     ],
   };
 
-  const highlights = (content.system.highlights ?? [])
-    .map(
-      (item) => `
-          <li>
-            <h3>${esc(item.title)}</h3>
-            <p>${text(item.body)}</p>
-          </li>`
-    )
-    .join("");
-
-  const systemLink = content.system.link
-    ? `
-        <p class="more"><a href="${esc(content.system.link.url)}">${text(
-          content.system.link.label
-        )}</a></p>`
-    : "";
-
-  const stats = content.system.stats
-    .map(
-      (stat) => `
-          <div class="stat">
-            <p class="stat-value">${esc(stat.value)}</p>
-            <p class="stat-label">${text(stat.label)}</p>
-          </div>`
-    )
-    .join("");
-
-  const steps = content.system.steps
-    .map(
-      (step) => `
-          <li class="step">
-            <h3>${esc(step.title)}</h3>
-            <p>${text(step.body)}</p>
-          </li>`
-    )
-    .join("");
-
   const experience = content.experience
     .map(
       (item) => `
@@ -264,17 +227,6 @@ function page(content, { mode }) {
       <section aria-labelledby="about">
         <h2 id="about">${esc(labels.about)}</h2>
         ${content.about.map((para) => `<p>${text(para)}</p>`).join("\n        ")}
-      </section>
-      <section aria-labelledby="system">
-        <h2 id="system">${esc(labels.system)}</h2>
-        <p class="lead">${text(content.system.lead)}</p>
-        <ul class="highlights">${highlights}
-        </ul>
-        <div class="stats">${stats}
-        </div>
-        <p class="note">${text(content.system.note)}</p>
-        <ol class="steps">${steps}
-        </ol>${systemLink}
       </section>
       <section aria-labelledby="experience">
         <h2 id="experience">${esc(labels.experience)}</h2>
